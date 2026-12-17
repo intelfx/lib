@@ -383,25 +383,25 @@ set_union_f() {
 }
 
 set_difference_a() {
-	declare -n src1="$1" src2="$2" dest="$3"
+	declare -n src1="$1" src2="$2" dest_a="$3"
 
 	{ grep -Fvxf \
 		<(print_array "${src2[@]}") \
 		<(print_array "${src1[@]}") \
-	||:; } | readarray -t dest
+	||:; } | readarray -t dest_a
 }
 
 set_intersection_a() {
-	declare -n src1="$1" src2="$2" dest="$3"
+	declare -n src1="$1" src2="$2" dest_a="$3"
 
 	{ grep -Fxf \
 		<(print_array "${src1[@]}") \
 		<(print_array "${src2[@]}") \
-	||:; } | readarray -t dest
+	||:; } | readarray -t dest_a
 }
 
 set_difference_A() {
-	declare -n src1="$1" src2="$2" dest="$3"
+	declare -n src1="$1" src2="$2" dest_a="$3"
 	local k tmp=()
 
 	{ grep -Fvxf \
@@ -409,12 +409,12 @@ set_difference_A() {
 		<(print_array "${!src1[@]}") \
 	||:; } | readarray -t tmp
 	for k in "${tmp[@]}"; do
-		dest["$k"]=1
+		dest_a["$k"]=1
 	done
 }
 
 set_intersection_A() {
-	declare -n src1="$1" src2="$2" dest="$3"
+	declare -n src1="$1" src2="$2" dest_a="$3"
 	local k tmp=()
 
 	{ grep -Fxf \
@@ -422,7 +422,7 @@ set_intersection_A() {
 		<(print_array "${!src2[@]}") \
 	||:; } | readarray -t tmp
 	for k in "${tmp[@]}"; do
-		dest["$k"]=1
+		dest_a["$k"]=1
 	done
 }
 
