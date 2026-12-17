@@ -18,7 +18,8 @@ function ssh_prep_parse_host() {
 	# Match either a bracketed (IPv6) literal optionally followed by a colon and a port,
 	# colon-less literal (hostname or IPv4) also optionally followed by a colon and a port,
 	# or a bare IPv6-like literal not followed by anything. This is not a rigorous parser.
-	if ! [[ $host =~ ^(([^@]+)@)?((\[([^]]+)\]|[^:]+)(:([0-9]+))?|([0-9a-fA-F:]+))$ ]]; then
+	# FIXME: $ at the end confuses tree-sitter. priorities.
+	if ! [[ $host =~ ^(([^@]+)@)?((\[([^]]+)\]|[^:]+)(:([0-9]+))?|([0-9a-fA-F:]+)) ]]; then
 		die "ssh: host '$host' is invalid, exiting"
 	fi
 	user="${BASH_REMATCH[2]}"
