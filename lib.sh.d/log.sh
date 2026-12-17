@@ -394,6 +394,28 @@ function loudsep() {
 	_libsh_log "$prio" "" "" "$header"
 }
 
+libsh_log_prefix_add() {
+	local -; set -f
+	local IFS=''
+	# shellcheck disable=SC2068
+	set -- $@  # unquoted; drop empty arguments
+
+	LIBSH_LOG_PREFIX="${LIBSH_LOG_PREFIX-}${*/#/: }"
+	# remove stray leading separator if prefix at entry was empty
+	LIBSH_LOG_PREFIX="${LIBSH_LOG_PREFIX#: }"
+}
+
+libsh_log_prefix_prepend() {
+	local -; set -f
+	local IFS=''
+	# shellcheck disable=SC2068
+	set -- $@  # unquoted; drop empty arguments
+
+	LIBSH_LOG_PREFIX=${*/%/: }${LIBSH_LOG_PREFIX-}
+	# remove stray trailing separator if prefix at entry was empty
+	LIBSH_LOG_PREFIX="${LIBSH_LOG_PREFIX%: }"
+}
+
 libsh_export_log() {
 	if [[ ${_LIBSH_HAS_LOG+set} ]]; then
 		return
